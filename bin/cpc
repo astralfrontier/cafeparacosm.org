@@ -1,0 +1,18 @@
+#!/bin/bash
+
+DATEDIR=$(date "+%Y/%m/%d")
+DATEFMT=$(date "+%Y-%m-%d")
+
+[ -d "src/blog" ] || { echo "No blog folder from here"; exit 1; }
+[ -z "$1" ] && { echo "No blog slug"; exit 1; }
+
+BLOGFOLDER=./src/blog/$DATEDIR/$1
+
+mkdir -p $BLOGFOLDER
+echo "---"             > $BLOGFOLDER/index.mdx
+echo "name: $1"       >> $BLOGFOLDER/index.mdx
+echo "summary: TODO"  >> $BLOGFOLDER/index.mdx
+echo "date: $DATEFMT" >> $BLOGFOLDER/index.mdx
+echo "---"            >> $BLOGFOLDER/index.mdx
+echo ""               >> $BLOGFOLDER/index.mdx
+echo "Blog post here" >> $BLOGFOLDER/index.mdx
