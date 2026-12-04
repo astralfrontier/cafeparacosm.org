@@ -2,13 +2,14 @@
 import { Image } from "astro:assets";
 import { getCollection, getEntry, render } from "astro:content";
 
-import Top from "@/layouts/Top.astro"
+import Top from "@/layouts/Top.astro";
+import ContainerWithMenu from "@/components/ContainerWIthMenu.astro";
 
 export async function getStaticPaths() {
   const games = await getCollection("games");
-  return games.map(entry => ({
-    params: { game: entry.id }
-  }))
+  return games.map((entry) => ({
+    params: { game: entry.id },
+  }));
 }
 
 const { game } = Astro.params;
@@ -18,18 +19,31 @@ if (!entry) {
 }
 const { Content } = await render(entry);
 ---
+
+<style>
+  .imagecontainer {
+    display: flex;
+    justify-content: center;
+  }
+</style>
 <Top title={entry.data.name}>
-  <h1>{entry.data.name}</h1>
-  <Content />
-  <h2>Downloads</h2>
-  <ul>
-    {entry.data.files.map((file) => (
-      <li>
-        <a href={`/${entry.id}/${file.path}`} target="_blank">{file.name}</a>
-      </li>
-    ))}
-  </ul>
-  <p>
-    <Image src={entry.data.image} alt={entry.data.name} />
-  </p>
+  <ContainerWithMenu>
+    <div>
+      <div class="imagecontainer">
+        <Image src={entry.data.image} alt={entry.data.name} />
+      </div>
+      <h1>{entry.data.name}</h1>
+      <Content />
+      <h2>Downloads</h2>
+      <ul>
+        {entry.data.files.map((file) => (
+          <li>
+            <a href={`/${entry.id}/${file.path}`} target="_blank">
+              {file.name}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </ContainerWithMenu>
 </Top>

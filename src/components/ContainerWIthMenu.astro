@@ -1,0 +1,49 @@
+---
+import { getBlog } from "@/utilities";
+import CafeMenuContainer from "./CafeMenuContainer.astro";
+import CafeMenuItem from "./CafeMenuItem.astro";
+import BlogList from "./BlogList.astro";
+
+interface Props {
+    blogId?: string;
+}
+
+const { blogId } = Astro.props;
+
+const blog = await getBlog();
+
+// TODO: center blog list around selected iD
+---
+
+<style>
+    .top {
+        display: grid;
+        gap: 1em;
+        grid-template-columns: 16rem 1fr 16rem;
+        grid-template-areas:
+            "sidebarleft main sidebarright";
+    }
+
+    .sidebarleft {
+        grid-area: sidebarleft;
+    }
+
+    .sidebarright {
+        grid-area: sidebarright;
+    }
+
+    .main {
+        grid-area: main;
+    }
+</style>
+<div class="top">
+    <div class="main"><slot /></div>
+    <div class="sidebarleft">
+        <CafeMenuContainer padded={true}>
+            <CafeMenuItem name="Home" href="/"></CafeMenuItem>
+            <CafeMenuItem name="Blog" href="/blog/1">
+                <BlogList blogs={blog}></BlogList>
+            </CafeMenuItem>
+        </CafeMenuContainer>
+    </div>
+</div>
