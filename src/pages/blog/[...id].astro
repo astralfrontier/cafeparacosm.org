@@ -2,7 +2,7 @@
 import { render } from "astro:content";
 import { getBlog, getBlogById } from "@/utilities.ts";
 import Top from "@/layouts/Top.astro";
-import ContainerWIthMenu from "@/components/ContainerWIthMenu.astro";
+import ContainerWithMenu from "@/components/ContainerWIthMenu.astro";
 
 export async function getStaticPaths() {
   const blog = await getBlog();
@@ -18,13 +18,15 @@ const { Content } = await render(entry);
 ---
 
 <Top title={entry.data.name}>
-  <ContainerWIthMenu>
-    <h1>{entry.data.name}</h1>
-    <p>
-      <small>
-        <em>Posted on {entry.data.date.toDateString()}</em>
-      </small>
-    </p>
+  <ContainerWithMenu blogId={id}>
+    <hgroup>
+      <h1>{entry.data.name}</h1>
+      <p>
+        <small>
+          <em>Posted on {entry.data.date.toDateString()}</em>
+        </small>
+      </p>
+    </hgroup>
     <Content />
-  </ContainerWIthMenu>
+  </ContainerWithMenu>
 </Top>
