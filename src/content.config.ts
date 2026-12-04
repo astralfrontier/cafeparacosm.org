@@ -33,12 +33,4 @@ const gurpsMashup = defineCollection({
   })
 })
 
-const wiki = defineCollection({
-  loader: glob({pattern: ["**/*.(md|mdx)", "!**/_*.(md|mdx)"], base: "./src/wiki"}),
-  schema: ({image}) => z.object({
-    name: z.string(),
-    homepage: z.boolean().default(false)
-  })
-})
-
-export const collections = { blog, games, gurpsMashup, wiki };
+export const collections = { blog, games, gurpsMashup };
