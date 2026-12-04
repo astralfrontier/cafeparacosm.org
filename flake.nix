@@ -31,7 +31,7 @@
         };
         devShell = pkgs.mkShell {
           name = packagename;
-          packages = builddeps ++ [ pkgs.vscodium pkgs.netlify-cli ];
+          packages = builddeps ++ [ pkgs.netlify-cli ];
         };
       }
     );
