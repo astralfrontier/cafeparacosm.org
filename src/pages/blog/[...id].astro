@@ -1,9 +1,10 @@
 ---
 import { render } from "astro:content";
-import blog, { byId } from "@/blog-utils.ts";
+import { getBlog, getBlogById } from "@/utilities.ts";
 import Top from "@/layouts/Top.astro"
 
 export async function getStaticPaths() {
+  const blog = await getBlog();
   return blog.map(entry => ({
     params: { id: entry.id }
   }))
@@ -11,10 +12,10 @@ export async function getStaticPaths() {
 
 const { id } = Astro.params;
 
-const entry = await byId(id);
+const entry = await getBlogById(id);
 const {Content} = await render(entry);
 ---
-<Top title={entry.data.name} expandBlogPosts={true}>
+<Top title={entry.data.name}>
 	<h1>{entry.data.name}</h1>
   <p>
     <small>

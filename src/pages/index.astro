@@ -1,20 +1,69 @@
 ---
-import Top from "@/layouts/Top.astro"
-import Game from "@/components/Game.astro"
+import { getBlog, getGames } from "@/utilities.ts";
 
-import { getCollection } from "astro:content";
+import Top from "@/layouts/Top.astro";
+import CafeMenuSection from "@/components/CafeMenuSection.astro";
+import CafeMenuItem from "@/components/CafeMenuItem.astro";
+import CafeMenuContainer from "@/components/CafeMenuContainer.astro";
 
-const games = (await getCollection("games")).sort(function (a, b) {
-  if (a.id < b.id) {
-    return -1;
-  }
-  if (a.id > b.id) {
-    return 1;
-  }
-  return 0;
-});
+const blog = await getBlog();
+const games = await getGames();
 ---
+
+<style>
+  hgroup.cafemenu {
+    text-align: center;
+  }
+
+  .cafemenutitle {
+    font-family: var(--font-merienda);
+    font-size: 3rem;
+  }
+</style>
 <Top title="Home">
-	<h1>Cafe Paracosm</h1>
-  {games.map(game => <Game id={game.id} />)}
+  <hgroup class="cafemenu">
+    <h1 class="cafemenutitle">Cafe Paracosm</h1>
+    <h4>Games, stories, and other fiction</h4>
+  </hgroup>
+
+  <CafeMenuContainer>
+    <div class="grid">
+      <div>
+        <CafeMenuSection name="Main Menu">
+          <CafeMenuItem
+            name="Breathtaking Comics"
+            href="https://breathtakingcomics.games/"
+          >
+            A shared setting of comic-book superheroes and supervillains, and a
+            tabletop role-playing game for adventures in that or any similar
+            setting.
+          </CafeMenuItem>
+          <CafeMenuItem
+            name="Breathtaking Comics"
+            href="https://constellation.cards"
+          >
+            An RPG for building stories from evocative cards.
+          </CafeMenuItem>
+        </CafeMenuSection>
+        <CafeMenuSection name="Side Dishes">
+          {games.map((game) => (
+            <CafeMenuItem name={game.data.name} href={`/games/${game.id}`}>
+              {game.data.summary}
+            </CafeMenuItem>
+          ))}
+        </CafeMenuSection>
+      </div>
+      {blog.length > 0 && (
+        <div>
+          <CafeMenuSection name="Blog">
+            {blog.map((post) => (
+              <CafeMenuItem name={post.data.name} href={`/blog/${post.id}`}>
+                {post.data.summary}
+              </CafeMenuItem>
+            ))}
+          </CafeMenuSection>
+        </div>
+      )}
+    </div>
+  </CafeMenuContainer>
 </Top>
