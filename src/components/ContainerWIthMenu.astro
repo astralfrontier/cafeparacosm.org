@@ -16,24 +16,26 @@ const blog = await getBlog();
 ---
 
 <style>
-    .top {
-        display: grid;
-        gap: 1em;
-        grid-template-columns: 16rem 1fr 16rem;
-        grid-template-areas:
-            "sidebarleft main sidebarright";
-    }
+    @media screen and (min-width: 768px) {
+        .top {
+            display: grid;
+            gap: 1em;
+            grid-template-columns: 16rem 1fr 16rem;
+            grid-template-areas:
+                "sidebarleft main sidebarright";
+        }
 
-    .sidebarleft {
-        grid-area: sidebarleft;
-    }
+        .sidebarleft {
+            grid-area: sidebarleft;
+        }
 
-    .sidebarright {
-        grid-area: sidebarright;
-    }
+        .sidebarright {
+            grid-area: sidebarright;
+        }
 
-    .main {
-        grid-area: main;
+        .main {
+            grid-area: main;
+        }
     }
 </style>
 <div class="top">
