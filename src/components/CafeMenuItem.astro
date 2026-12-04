@@ -1,0 +1,28 @@
+---
+const { name, price, href } = Astro.props;
+---
+<style>
+    h4.cafemenuitem {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    a.cafemenuitem {
+        text-decoration: none;
+    }
+    a.cafemenuitem:hover {
+        text-decoration: underline;
+        cursor: pointer;
+    }
+</style>
+<div>
+    <hgroup>
+        <a class="cafemenuitem" href={href}>
+            <h4 class="cafemenuitem">
+                <span>{name}</span>
+                <span>{price}</span>
+            </h4>
+        </a>
+        <div><slot /></div>
+    </hgroup>
+</div>

@@ -1,0 +1,17 @@
+---
+const { name } = Astro.props;
+---
+<style>
+    .cafemenusection {
+        padding-left: 2rem;
+        padding-right: 2rem;
+    }
+    h1.section {
+        text-align: center;
+        text-decoration: underline;
+    }
+</style>
+<div class="cafemenusection">
+    <h1 class="section">{name}</h1>
+    <slot />
+</div>
