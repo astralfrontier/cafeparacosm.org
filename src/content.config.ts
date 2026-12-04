@@ -6,6 +6,7 @@ const blog = defineCollection({
   loader: glob({pattern: ["**/*.(md|mdx)", "!**/_*.(md|mdx)"], base: "./src/blog"}),
   schema: ({image}) => z.object({
     name: z.string(),
+    summary: z.string().optional(),
     draft: z.boolean().optional(),
     date: z.date()
   })
@@ -15,6 +16,7 @@ const games = defineCollection({
   loader: glob({pattern: ["**/*.(md|mdx)", "!**/_*.(md|mdx)"], base: "./src/games"}),
   schema: ({ image }) => z.object({
     name: z.string(),
+    summary: z.string().optional(),
     image: image(),
     files: z.array(z.object({
       name: z.string(),

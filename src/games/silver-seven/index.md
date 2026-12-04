@@ -1,5 +1,6 @@
 ---
 name: "Silver Seven Field Deployment Guide"
+summary: "A supplement for Masks: a New Generation, focused on GM tools"
 image: ./jbR0zA.png
 files:
   - name: Field Deployment Guide - 72DPI Pages (PDF)

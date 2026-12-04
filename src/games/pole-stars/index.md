@@ -1,5 +1,6 @@
 ---
 name: "Pole Stars"
+summary: "A tool for defining relationships between characters and game themes"
 image: ./pYNr3h.png
 files:
   - name: "Pole Stars (PDF)"
