@@ -15,13 +15,18 @@ export default defineConfig({
   fonts: [
     {
       provider: fontProviders.fontsource(),
-      name: "Oswald",
-      cssVariable: "--font-oswald"
+      name: "Merienda",
+      cssVariable: "--font-merienda"
     },
     {
       provider: fontProviders.fontsource(),
       name: "Nunito Sans",
       cssVariable: "--font-nunito-sans"
+    },
+    {
+      provider: fontProviders.fontsource(),
+      name: "Oswald",
+      cssVariable: "--font-oswald"
     }
   ],
   integrations: [

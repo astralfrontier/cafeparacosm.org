@@ -1,16 +1,13 @@
 ---
-import SidebarLeft from "@/components/SidebarLeft.astro";
 import "./Top.scss";
-import styles from "./Top.module.scss";
 import { Font } from "astro:assets";
 
 interface Props {
   title: string;
-  expandBlogPosts?: boolean;
   colorScheme?: 'dark' | 'light';
 }
 
-const { title, expandBlogPosts = true, colorScheme = "light" } = Astro.props;
+const { title, colorScheme = "light" } = Astro.props;
 
 const colorSchemeProps = colorScheme ? { "data-theme": colorScheme } : {};
 ---
@@ -20,17 +17,13 @@ const colorSchemeProps = colorScheme ? { "data-theme": colorScheme } : {};
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" href="/favicon.ico" type="image/ico">
     <title>{title}</title>
+    <Font cssVariable="--font-merienda" />
     <Font cssVariable="--font-nunito-sans" />
     <Font cssVariable="--font-oswald" />
   </head>
   <body>
-    <main class={`container ${styles.main}`}>
-      <div class={styles.sidebarleft}>
-        <SidebarLeft expandBlogPosts={expandBlogPosts} />
-      </div>
-      <div class={styles.content}>
-        <slot />
-      </div>
+    <main class="container">
+      <slot />
     </main>
   </body>
 </html>
