@@ -3,6 +3,7 @@ export interface SiteBlogConfig {
 }
 
 export interface SiteConfig {
+    name: string;
     blog?: SiteBlogConfig;
 }
 
