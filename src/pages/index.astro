@@ -1,10 +1,13 @@
 ---
+import { take } from "ramda";
 import { getBlog, getGames } from "@/utilities.ts";
 
 import Top from "@/layouts/Top.astro";
 import CafeMenuSection from "@/components/CafeMenuSection.astro";
 import CafeMenuItem from "@/components/CafeMenuItem.astro";
 import CafeMenuContainer from "@/components/CafeMenuContainer.astro";
+
+import siteConfig from "@/site-config";
 
 const blog = await getBlog();
 const games = await getGames();
@@ -22,8 +25,8 @@ const games = await getGames();
 </style>
 <Top title="Home">
   <hgroup class="cafemenu">
-    <h1 class="cafemenutitle">Cafe Paracosm</h1>
-    <h4>Games, stories, and other fiction</h4>
+    <h1 class="cafemenutitle">{siteConfig.name}</h1>
+    <h4>{siteConfig.description}</h4>
   </hgroup>
 
   <CafeMenuContainer padded={true}>
@@ -56,7 +59,7 @@ const games = await getGames();
       {blog.length > 0 && (
         <div>
           <CafeMenuSection name="Blog">
-            {blog.map((post) => (
+            {take(10, blog).map((post) => (
               <CafeMenuItem name={post.data.name} href={`/blog/${post.id}`}>
                 {post.data.summary}
               </CafeMenuItem>

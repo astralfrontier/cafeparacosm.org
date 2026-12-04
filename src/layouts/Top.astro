@@ -12,7 +12,7 @@ interface Props {
   image_alt?: string;
 }
 
-const { title, colorScheme = "light", description = "No description", image, image_alt } = Astro.props;
+const { title = siteConfig.name, colorScheme = "light", description = siteConfig.description, image, image_alt } = Astro.props;
 
 const colorSchemeProps = colorScheme ? { "data-theme": colorScheme } : {};
 ---
@@ -22,10 +22,10 @@ const colorSchemeProps = colorScheme ? { "data-theme": colorScheme } : {};
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" href="/favicon.ico" type="image/ico">
     <title>{title} | {siteConfig.name}</title>
-    <meta name="description" content={description}>
-    <meta property="og:title" content={title}>
-    <meta property="og:description" content={description}>
-    <meta property="og:site_name" content={siteConfig.name}>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:site_name" content={siteConfig.name} />
     {image != undefined && <meta property="og:image" content={image}>}
     {image_alt != undefined && <meta property="og:image:alt" content={image_alt}>}
     <Font cssVariable="--font-merienda" />
