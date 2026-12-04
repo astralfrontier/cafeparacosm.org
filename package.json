@@ -2,6 +2,16 @@
   "name": "cafeparacosm.org",
   "type": "module",
   "version": "0.0.1",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/astralfrontier/cafeparacosm.org.git"
+  },
+  "keywords": [],
+  "author": "",
+  "bugs": {
+    "url": "https://github.com/astralfrontier/cafeparacosm.org/issues"
+  },
+  "homepage": "https://github.com/astralfrontier/cafeparacosm.org#readme",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
