@@ -58,7 +58,7 @@ const games = await getGames();
       </div>
       {blog.length > 0 && (
         <div>
-          <CafeMenuSection name="Blog">
+          <CafeMenuSection name="Daily Specials">
             {take(10, blog).map((post) => (
               <CafeMenuItem name={post.data.name} href={`/blog/${post.id}`}>
                 {post.data.summary}
