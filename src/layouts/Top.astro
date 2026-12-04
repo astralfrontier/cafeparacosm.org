@@ -2,6 +2,7 @@
 import SidebarLeft from "@/components/SidebarLeft.astro";
 import "./Top.scss";
 import styles from "./Top.module.scss";
+import { Font } from "astro:assets";
 
 interface Props {
   title: string;
@@ -19,6 +20,8 @@ const colorSchemeProps = colorScheme ? { "data-theme": colorScheme } : {};
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" href="/favicon.ico" type="image/ico">
     <title>{title}</title>
+    <Font cssVariable="--font-nunito-sans" />
+    <Font cssVariable="--font-oswald" />
   </head>
   <body>
     <main class={`container ${styles.main}`}>

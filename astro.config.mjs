@@ -1,5 +1,5 @@
 // @ts-check
-import { defineConfig } from 'astro/config';
+import { defineConfig, fontProviders } from 'astro/config';
 
 import astroBrokenLinksChecker from 'astro-broken-links-checker';
 import playformCompress from '@playform/compress';
@@ -12,6 +12,18 @@ import yaml from '@rollup/plugin-yaml';
 
 // https://astro.build/config
 export default defineConfig({
+  fonts: [
+    {
+      provider: fontProviders.fontsource(),
+      name: "Oswald",
+      cssVariable: "--font-oswald"
+    },
+    {
+      provider: fontProviders.fontsource(),
+      name: "Nunito Sans",
+      cssVariable: "--font-nunito-sans"
+    }
+  ],
   integrations: [
     mdx(), react(),
     astroBrokenLinksChecker({
