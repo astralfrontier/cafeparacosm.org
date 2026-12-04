@@ -17,13 +17,13 @@ const entry = await getBlogById(id);
 const { Content } = await render(entry);
 ---
 
-<Top title={entry.data.name}>
+<Top title={entry.data.name} description={entry.data.summary}>
   <ContainerWithMenu blogId={id}>
     <hgroup>
       <h1>{entry.data.name}</h1>
       <p>
         <small>
-          <em>Posted on {entry.data.date.toDateString()}</em>
+          <em>Posted on {entry.data.date.toLocaleDateString()}</em>
         </small>
       </p>
     </hgroup>

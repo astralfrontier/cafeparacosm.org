@@ -1,8 +1,13 @@
 ---
+import { nth } from "ramda";
 import Top from "@/layouts/Top.astro";
 import BlogList from "@/components/BlogList.astro";
 import { getBlog } from "@/utilities.ts";
 import ContainerWIthMenu from "@/components/ContainerWIthMenu.astro";
+
+interface Props {
+  page: any;
+}
 
 export async function getStaticPaths({ paginate }: { paginate: any }) {
   const blog = await getBlog();
@@ -12,11 +17,15 @@ export async function getStaticPaths({ paginate }: { paginate: any }) {
 
 const { page } = Astro.props;
 const blog = await getBlog();
-const ids = page.data.map((entry) => entry.id);
+const ids = page.data.map((entry: any) => entry.id);
 const posts = blog.filter((entry) => ids.includes(entry.id));
+
+const newest = nth(0, posts).data.date.toLocaleDateString();
+const oldest = nth(-1, posts).data.date.toLocaleDateString();
+const description = `Blog posts from ${oldest} to ${newest}`;
 ---
 
-<Top title=`Blog page ${page.currentPage}`>
+<Top title=`Blog page ${page.currentPage}` description={description}>
   <ContainerWIthMenu>
     <h1>Blog page {page.currentPage}</h1>
     <BlogList blogs={posts} />
