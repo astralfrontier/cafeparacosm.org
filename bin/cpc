@@ -1,18 +1,49 @@
 #!/bin/bash
 
-DATEDIR=$(date "+%Y/%m/%d")
-DATEFMT=$(date "+%Y-%m-%d")
+slugify () {
+    echo "$1" | sed -E 's/[^a-zA-Z0-9]+/-/g' | tr A-Z a-z
+}
 
-[ -d "src/blog" ] || { echo "No blog folder from here"; exit 1; }
-[ -z "$1" ] && { echo "No blog slug"; exit 1; }
+showHelp() {
+    echo "Usage: cpc new <post title>"
+}
 
-BLOGFOLDER=./src/blog/$DATEDIR/$1
+newBlogPost () {
+    SRC_BLOG_ROOT=./src/blog
+    [ -z "$1" ] && { echo "No blog slug"; exit 1; }
+    [ -d "$SRC_BLOG_ROOT" ] || { echo "No blog folder found: $SRC_BLOG_ROOT"; exit 1; }
 
-mkdir -p $BLOGFOLDER
-echo "---"             > $BLOGFOLDER/index.mdx
-echo "name: $1"       >> $BLOGFOLDER/index.mdx
-echo "summary: TODO"  >> $BLOGFOLDER/index.mdx
-echo "date: $DATEFMT" >> $BLOGFOLDER/index.mdx
-echo "---"            >> $BLOGFOLDER/index.mdx
-echo ""               >> $BLOGFOLDER/index.mdx
-echo "Blog post here" >> $BLOGFOLDER/index.mdx
+    DATEDIR=$( date "+%Y/%m/%d" )
+    DATEFMT=$( date -Iseconds )
+    SLUG=$( slugify "$1" )
+    BLOGFOLDER=$SRC_BLOG_ROOT/$DATEDIR/$SLUG
+
+    mkdir -p $BLOGFOLDER || { echo "Failed to create $BLOGFOLDER"; exit 1; }
+    echo "---"             > $BLOGFOLDER/index.mdx
+    echo "name: $1"       >> $BLOGFOLDER/index.mdx
+    echo "summary: TODO"  >> $BLOGFOLDER/index.mdx
+    echo "date: $DATEFMT" >> $BLOGFOLDER/index.mdx
+    echo "---"            >> $BLOGFOLDER/index.mdx
+    echo ""               >> $BLOGFOLDER/index.mdx
+    echo "Blog post here" >> $BLOGFOLDER/index.mdx
+}
+
+if (( ${#} == 0 )); then
+    showHelp
+    exit
+fi
+
+case ${1} in
+    help )
+        showHelp
+        exit
+    ;;
+    new | newblog )
+        newBlogPost "$2"
+        exit
+    ;;
+    * )
+        echo "Unknown command: $1"
+        exit 1
+    ;;
+esac
