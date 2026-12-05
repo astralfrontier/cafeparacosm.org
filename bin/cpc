@@ -1,15 +1,19 @@
 #!/bin/bash
 
+SRC_BLOG_ROOT=./src/blog
+
+
 slugify () {
     echo "$1" | sed -E 's/[^a-zA-Z0-9]+/-/g' | tr A-Z a-z
 }
 
 showHelp() {
     echo "Usage: cpc new <post title>"
+    echo "           newimage <blog id> <image url> <filename>"
+    echo "           processimage <blog id>"
 }
 
 newBlogPost () {
-    SRC_BLOG_ROOT=./src/blog
     [ -z "$1" ] && { echo "No blog slug"; exit 1; }
     [ -d "$SRC_BLOG_ROOT" ] || { echo "No blog folder found: $SRC_BLOG_ROOT"; exit 1; }
 
@@ -28,6 +32,23 @@ newBlogPost () {
     echo "Blog post here" >> $BLOGFOLDER/index.mdx
 }
 
+newImageProcessing() {
+    jq --null-input \
+        --arg url "$2" \
+        --arg filename "$3" \
+        --arg postprocessing "" \
+        '{"url": $url, "filename": $filename, "postprocessing": $postprocessing}' > $SRC_BLOG_ROOT/$1/image-spec.json
+}
+
+processImage() {
+    IFOLDER=$SRC_BLOG_ROOT/$1   
+    IMAGE_URL=$( cat $IFOLDER/image-spec.json | jq -r '.url' )
+    IMAGE_FILENAME=$( cat $IFOLDER/image-spec.json | jq -r '.filename' )
+    POSTPROCESS=$( cat $IFOLDER/image-spec.json | jq -r '.postprocessing' )
+    curl -o $IFOLDER/$IMAGE_FILENAME $IMAGE_URL
+    [ -n "$POSTPROCESS" ] && $POSTPROCESS
+}
+
 if (( ${#} == 0 )); then
     showHelp
     exit
@@ -40,6 +61,15 @@ case ${1} in
     ;;
     new | newblog )
         newBlogPost "$2"
+        exit
+    ;;
+    newimage )
+        newImageProcessing "$2" "$3" "$4"
+        processImage "$2"
+        exit
+    ;;
+    processimage )
+        processImage "$2"
         exit
     ;;
     * )
