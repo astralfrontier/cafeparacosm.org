@@ -31,7 +31,7 @@
         };
         devShell = pkgs.mkShell {
           name = packagename;
-          packages = builddeps ++ [ pkgs.netlify-cli ];
+          packages = builddeps ++ [ pkgs.imagemagick pkgs.netlify-cli ];
         };
       }
     );

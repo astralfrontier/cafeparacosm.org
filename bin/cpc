@@ -1,7 +1,26 @@
 #!/bin/bash
 
-SRC_BLOG_ROOT=./src/blog
+# Image processing:
+# 
+# Blog post directories can include an "images.json" file. Example:
+#
+#   [
+#     {
+#       "url": "https://i.imgur.com/kWBbvkz.jpeg",
+#       "filename": "kWBbvkz.jpeg",
+#       "postprocessing": "imagemagick foobar"
+#     }
+#   ]
+# 
+# See https://magickcmd.com/imagemagick-crop/ for example crop commands
+#
+# To use downloaded images in MDX:
+#
+#   import { Image } from "astro:assets";
+#   import owls from "./kWBbvkz.jpeg";
+#   <Image src={owls} alt="Fucking owls or something" />
 
+SRC_BLOG_ROOT=./src/blog
 
 slugify () {
     echo "$1" | sed -E 's/[^a-zA-Z0-9]+/-/g' | tr A-Z a-z
@@ -9,8 +28,7 @@ slugify () {
 
 showHelp() {
     echo "Usage: cpc new <post title>"
-    echo "           newimage <blog id> <image url> <filename>"
-    echo "           processimage <blog id>"
+    echo "           images <blog id>"
 }
 
 newBlogPost () {
@@ -32,21 +50,13 @@ newBlogPost () {
     echo "Blog post here" >> $BLOGFOLDER/index.mdx
 }
 
-newImageProcessing() {
-    jq --null-input \
-        --arg url "$2" \
-        --arg filename "$3" \
-        --arg postprocessing "" \
-        '{"url": $url, "filename": $filename, "postprocessing": $postprocessing}' > $SRC_BLOG_ROOT/$1/image-spec.json
-}
-
-processImage() {
-    IFOLDER=$SRC_BLOG_ROOT/$1   
-    IMAGE_URL=$( cat $IFOLDER/image-spec.json | jq -r '.url' )
-    IMAGE_FILENAME=$( cat $IFOLDER/image-spec.json | jq -r '.filename' )
-    POSTPROCESS=$( cat $IFOLDER/image-spec.json | jq -r '.postprocessing' )
-    curl -o $IFOLDER/$IMAGE_FILENAME $IMAGE_URL
-    [ -n "$POSTPROCESS" ] && $POSTPROCESS
+processImages() {
+    IFOLDER=$SRC_BLOG_ROOT/$1
+    cat $IFOLDER/images.json | jq -r '.[]|[.url, .filename, .postprocessing] | @tsv' | \
+    while IFS=$'\t' read -r url filename postprocessing; do
+        curl -o $IFOLDER/$filename $url
+        [ -n "$postprocessing" ] && { pushd $IFOLDER; $postprocessing; $POPD; }
+    done
 }
 
 if (( ${#} == 0 )); then
@@ -63,13 +73,8 @@ case ${1} in
         newBlogPost "$2"
         exit
     ;;
-    newimage )
-        newImageProcessing "$2" "$3" "$4"
-        processImage "$2"
-        exit
-    ;;
-    processimage )
-        processImage "$2"
+    processimages | images )
+        processImages "$2"
         exit
     ;;
     * )
