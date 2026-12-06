@@ -27,8 +27,8 @@ slugify () {
 }
 
 showHelp() {
-    echo "Usage: cpc new <post title>"
-    echo "           images <blog id>"
+    echo "Usage: cpc new <post title>    - Creates a new blog post"
+    echo "           images <blog id>    - Downloads and processes image files"
 }
 
 newBlogPost () {
@@ -48,6 +48,9 @@ newBlogPost () {
     echo "---"            >> $BLOGFOLDER/index.mdx
     echo ""               >> $BLOGFOLDER/index.mdx
     echo "Blog post here" >> $BLOGFOLDER/index.mdx
+    echo "[]"              > $BLOGFOLDER/images.json
+
+    echo "Created $DATEDIR/$SLUG"
 }
 
 processImages() {
@@ -73,7 +76,7 @@ case ${1} in
         newBlogPost "$2"
         exit
     ;;
-    processimages | images )
+    images | processimages )
         processImages "$2"
         exit
     ;;
