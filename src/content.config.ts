@@ -1,4 +1,4 @@
-import { defineCollection } from 'astro:content';
+import { defineCollection, reference } from 'astro:content';
 import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
@@ -7,6 +7,7 @@ const blog = defineCollection({
   schema: ({image}) => z.object({
     name: z.string(),
     summary: z.string().optional(),
+    tags: z.array(reference("tags")).optional(),
     draft: z.boolean().optional(),
     date: z.date()
   })
@@ -33,4 +34,12 @@ const gurpsMashup = defineCollection({
   })
 })
 
-export const collections = { blog, games, gurpsMashup };
+const tags = defineCollection({
+  loader: file("./src/tags.yaml"),
+  schema: z.object({
+    name: z.string(),
+    description: z.string().optional()
+  })
+});
+
+export const collections = { blog, games, gurpsMashup, tags };

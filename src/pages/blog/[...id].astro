@@ -1,6 +1,6 @@
 ---
-import { render } from "astro:content";
-import { getBlog, getBlogById } from "@/utilities.ts";
+import { getEntries, render } from "astro:content";
+import { getBlog, getBlogById, sortByNameAscending } from "@/utilities.ts";
 import Top from "@/layouts/Top.astro";
 import ContainerWithMenu from "@/components/ContainerWIthMenu.astro";
 
@@ -14,17 +14,30 @@ export async function getStaticPaths() {
 const { id } = Astro.params;
 
 const entry = await getBlogById(id);
+const tags = entry.data.tags ? sortByNameAscending(await getEntries(entry.data.tags)) : [];
 const { Content } = await render(entry);
 ---
 
+<style>
+  .blogsubtitle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+</style>
 <Top title={entry.data.name} description={entry.data.summary}>
   <ContainerWithMenu blogId={id}>
     <hgroup>
       <h1>{entry.data.name}</h1>
-      <p>
-        <small>
-          <em>Posted on {entry.data.date.toLocaleDateString()}</em>
-        </small>
+      <p class="blogsubtitle">
+        <span>
+          <small>
+            <em>Posted on {entry.data.date.toLocaleDateString()}</em>
+          </small>
+        </span>
+        {tags.map(tag => 
+          <span><kbd>{tag.data.name}</kbd></span>
+        )}
       </p>
     </hgroup>
     <Content />

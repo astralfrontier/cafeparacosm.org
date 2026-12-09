@@ -8,6 +8,8 @@ const sortByIdAscending = sortWith([ascend((i: any) => i.id)]);
 // Sort blog posts, newest first
 const sortByDateDescending = sortWith([descend((i: any) => i.data.date.getTime())]);
 
+export const sortByNameAscending = sortWith([ascend((i: any) => i.data.name)]);
+
 export async function getBlog() {
     if (!siteConfig.blog?.enabled) {
         return [];
