@@ -42,6 +42,7 @@ const tags = sortByNameAscending(await getCollection('tags'));
 </style>
 <div class="top">
     <div class="main"><slot /></div>
+    <div class="sidebarright"><slot name="sidebarright" /></div>
     <div class="sidebarleft">
         <CafeMenuContainer padded={true}>
             <CafeMenuItem name="Home" href="/"></CafeMenuItem>

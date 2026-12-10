@@ -4,6 +4,9 @@ import { getCollection, getEntry, render } from "astro:content";
 
 import Top from "@/layouts/Top.astro";
 import ContainerWithMenu from "@/components/ContainerWIthMenu.astro";
+import { getGames } from "@/utilities";
+import CafeMenuContainer from "@/components/CafeMenuContainer.astro";
+import CafeMenuItem from "@/components/CafeMenuItem.astro";
 
 export async function getStaticPaths() {
   const games = await getCollection("games");
@@ -18,6 +21,8 @@ if (!entry) {
   throw new Error(`No game with ID ${game}`);
 }
 const { Content } = await render(entry);
+
+const games = await getGames();
 ---
 
 <style>
@@ -34,16 +39,28 @@ const { Content } = await render(entry);
       </div>
       <h1>{entry.data.name}</h1>
       <Content />
-      <h2>Downloads</h2>
-      <ul>
-        {entry.data.files.map((file) => (
-          <li>
-            <a href={`/${entry.id}/${file.path}`} target="_blank">
-              {file.name}
-            </a>
-          </li>
-        ))}
-      </ul>
+    </div>
+    <div slot="sidebarright">
+      <CafeMenuContainer bordered={true} padded={true}>
+        <CafeMenuItem name="Downloads" />
+        <ul>
+          {entry.data.files.map((file) => (
+            <li>
+              <a href={`/${entry.id}/${file.path}`} target="_blank">
+                {file.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <CafeMenuItem name="Other Games" />
+        <ul>
+          {games.map((game) => (
+            <li>
+              <a href={`/games/${game.id}`}>{game.data.name}</a>
+            </li>
+          ))}
+        </ul>
+      </CafeMenuContainer>
     </div>
   </ContainerWithMenu>
 </Top>
