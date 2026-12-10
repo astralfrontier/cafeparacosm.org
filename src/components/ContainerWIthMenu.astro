@@ -1,8 +1,9 @@
 ---
-import { getBlog } from "@/utilities";
+import { getBlog, sortByNameAscending } from "@/utilities";
 import CafeMenuContainer from "./CafeMenuContainer.astro";
 import CafeMenuItem from "./CafeMenuItem.astro";
 import BlogList from "./BlogList.astro";
+import { getCollection } from "astro:content";
 
 interface Props {
     blogId?: string;
@@ -11,12 +12,13 @@ interface Props {
 const { blogId } = Astro.props;
 
 const blog = await getBlog();
+const tags = sortByNameAscending(await getCollection('tags'));
 
 // TODO: center blog list around selected iD
 ---
 
 <style>
-    @media screen and (min-width: 1024px and orientation: landscape) {
+    @media screen and (min-width: 1280px) {
         .top {
             display: grid;
             gap: 1em;
@@ -45,6 +47,11 @@ const blog = await getBlog();
             <CafeMenuItem name="Home" href="/"></CafeMenuItem>
             <CafeMenuItem name="Blog" href="/blog/1">
                 <BlogList blogs={blog}></BlogList>
+            </CafeMenuItem>
+            <CafeMenuItem name="Tags">
+                <ul>
+                    {tags.map(tag => <li><a href={`/tags/${tag.id}`}>{tag.data.name}</a></li>)}
+                </ul>
             </CafeMenuItem>
         </CafeMenuContainer>
     </div>
