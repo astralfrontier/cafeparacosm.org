@@ -1,5 +1,12 @@
 ---
-const { name, price, href } = Astro.props;
+interface Props {
+    name: string;
+    price?: string;
+    href?: string;
+    external?: boolean;
+}
+const { name, price, href, external = false } = Astro.props;
+const externalProps = external ? {target: "_blank"} : {};
 ---
 <style>
     h4.cafemenuitem {
@@ -17,7 +24,7 @@ const { name, price, href } = Astro.props;
 </style>
 <div>
     <hgroup>
-        <a class="cafemenuitem" href={href}>
+        <a class="cafemenuitem" href={href} {...externalProps}>
             <h4 class="cafemenuitem">
                 <span>{name}</span>
                 <span>{price}</span>
