@@ -57,8 +57,8 @@ processImages() {
     IFOLDER=$SRC_BLOG_ROOT/$1
     cat $IFOLDER/images.json | jq -r '.[]|[.url, .filename, .postprocessing] | @tsv' | \
     while IFS=$'\t' read -r url filename postprocessing; do
-        curl -o $IFOLDER/$filename $url
-        [ -n "$postprocessing" ] && { pushd $IFOLDER; $postprocessing; $POPD; }
+        [ -f $IFOLDER/$filename ] || { curl -o $IFOLDER/$filename $url || exit 1; }
+        [ -n "$postprocessing" ] && { pushd $IFOLDER; sh -c "$postprocessing"; $POPD; }
     done
 }
 
