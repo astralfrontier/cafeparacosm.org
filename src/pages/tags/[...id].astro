@@ -29,6 +29,7 @@ const posts = sortByDateDescending(await getCollection("blog", ({data}) =>
   <ContainerWithMenu>
     <hgroup>
       <h1>{entry.data.name}</h1>
+      {entry.data.description && <p>{entry.data.description}</p>}
     </hgroup>
     <BlogList blogs={posts} expanded={true} />
   </ContainerWithMenu>
