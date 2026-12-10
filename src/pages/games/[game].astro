@@ -22,7 +22,7 @@ if (!entry) {
 }
 const { Content } = await render(entry);
 
-const games = await getGames();
+const games = (await getGames()).filter(otherGame => otherGame.id !== entry.id);
 ---
 
 <style>
