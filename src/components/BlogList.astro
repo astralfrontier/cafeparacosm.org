@@ -1,12 +1,31 @@
 ---
 import BlogEntry from "./BlogEntry.astro";
+import CafeMenuItem from "./CafeMenuItem.astro";
 
 interface Props {
   blogs: any[];
+  expanded?: boolean;
 }
 
-const { blogs } = Astro.props;
+const { blogs, expanded = false } = Astro.props;
 ---
-<ul>
-  {blogs.map((blog: any) => <li><BlogEntry blog={blog} /></li>)}
-</ul>
+
+{expanded ? (
+  blogs.map((post) => (
+    <CafeMenuItem
+      name={post.data.name}
+      price={post.data.date.toLocaleDateString()}
+      href={`/blog/${post.id}`}
+    >
+      {post.data.summary}
+    </CafeMenuItem>
+  ))
+) : (
+  <ul>
+    {blogs.map((blog: any) => (
+      <li>
+        <BlogEntry blog={blog} />
+      </li>
+    ))}
+  </ul>
+)}

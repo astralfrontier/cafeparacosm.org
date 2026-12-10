@@ -1,0 +1,35 @@
+---
+import { getCollection, getEntry } from "astro:content";
+import Top from "@/layouts/Top.astro";
+import BlogList from "@/components/BlogList.astro";
+import ContainerWithMenu from "@/components/ContainerWIthMenu.astro";
+import { sortByDateDescending } from "@/utilities";
+
+export async function getStaticPaths() {
+  const tags = await getCollection("tags");
+  return tags.map((entry) => ({
+    params: { id: entry.id },
+  }));
+}
+
+const { id } = Astro.params;
+
+const entry = await getEntry("tags", id);
+if (!entry) {
+    throw new Error(`Unknown tag: ${id}`);
+}
+
+const posts = sortByDateDescending(await getCollection("blog", ({data}) => 
+    data.draft != true &&
+    (data.tags || []).map(tag => tag.id).includes(entry.id)
+));
+---
+
+<Top title={`Tag: ${entry.data.name}`} description={`Blog posts tagged ${entry.id}`}>
+  <ContainerWithMenu>
+    <hgroup>
+      <h1>{entry.data.name}</h1>
+    </hgroup>
+    <BlogList blogs={posts} expanded={true} />
+  </ContainerWithMenu>
+</Top>

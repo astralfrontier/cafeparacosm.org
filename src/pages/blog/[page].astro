@@ -28,6 +28,6 @@ const description = `Blog posts from ${oldest} to ${newest}`;
 <Top title=`Blog page ${page.currentPage}` description={description}>
   <ContainerWIthMenu>
     <h1>Blog page {page.currentPage}</h1>
-    <BlogList blogs={posts} />
+    <BlogList blogs={posts} expanded={true} />
   </ContainerWIthMenu>
 </Top>

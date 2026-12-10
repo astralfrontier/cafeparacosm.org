@@ -8,6 +8,7 @@ import CafeMenuItem from "@/components/CafeMenuItem.astro";
 import CafeMenuContainer from "@/components/CafeMenuContainer.astro";
 
 import siteConfig from "@/site-config";
+import BlogList from "@/components/BlogList.astro";
 
 const blog = await getBlog();
 const games = await getGames();
@@ -59,11 +60,7 @@ const games = await getGames();
       {blog.length > 0 && (
         <div>
           <CafeMenuSection name="Daily Specials">
-            {take(10, blog).map((post) => (
-              <CafeMenuItem name={post.data.name} price={post.data.date.toLocaleDateString()} href={`/blog/${post.id}`}>
-                {post.data.summary}
-              </CafeMenuItem>
-            ))}
+            <BlogList blogs={take(10, blog)} expanded={true} />
           </CafeMenuSection>
         </div>
       )}

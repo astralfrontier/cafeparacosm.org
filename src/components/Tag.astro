@@ -1,0 +1,7 @@
+---
+const { tag } = Astro.props;
+---
+
+<a href={`/tags/${tag.id}`}>
+    <kbd>{tag.data.name}</kbd>
+</a>

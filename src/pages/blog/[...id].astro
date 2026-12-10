@@ -3,6 +3,7 @@ import { getEntries, render } from "astro:content";
 import { getBlog, getBlogById, sortByNameAscending } from "@/utilities.ts";
 import Top from "@/layouts/Top.astro";
 import ContainerWithMenu from "@/components/ContainerWIthMenu.astro";
+import Tag from "@/components/Tag.astro";
 
 export async function getStaticPaths() {
   const blog = await getBlog();
@@ -36,7 +37,7 @@ const { Content } = await render(entry);
           </small>
         </span>
         {tags.map(tag => 
-          <span><kbd>{tag.data.name}</kbd></span>
+          <span><Tag tag={tag} /></span>
         )}
       </p>
     </hgroup>
