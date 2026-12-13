@@ -5,6 +5,7 @@ date: 2026-12-06T06:15:41-08:00
 tags:
   - fabula-ultima
 ---
+import { ClassSkill, HeroicSkill, Rule } from "@/components/crystools"
 
 I started Fabula Ultima as an Arcanist, only to find that the MP cost of resummoning was high.
 No surprise! But I learned how to deal with that.
@@ -18,25 +19,24 @@ There's a pipeline of IP to MP to HP, where each stage can restore anywhere from
 10 MP can restore 40 HP if you cast Heal, or use similarly scaled effects.
 So the easy solution is **make sure your IP is sustainable**.
 
-Wayfarer's [Resourceful](https://crystools.smug.cat/classes.html#Resourceful)
-and Rogue's [Soul Steal](https://crystools.smug.cat/classes.html#Soul%20Steal) are straightforward solutions.
+Wayfarer's <ClassSkill name="Resourceful" /> and Rogue's <ClassSkill name="Soul Steal" /> are straightforward solutions.
 Other classes such as Floralist, Symbolist, and Merchant have ways to regain IP or offset IP costs.
 They may need more setup or be more situational.
 
 How about **restoring MP directly**?
 There's class skills and effects that will do it, but they're often conditional.
-Chimerist's [Consume](https://crystools.smug.cat/classes.html#Consume) keys off spell damage - but only spells, not chants, pulses, or other magic damage.
-Darkblade's [Agony](https://crystools.smug.cat/classes.html#Agony) is more forgiving on source, but requires a Bond.
-Entropist's [Absorb MP](https://crystools.smug.cat/classes.html#Absorb%20MP) depends on taking damage.
-This is random without some kind of taunt such as [Dancer's Peacock Dance](https://crystools.smug.cat/abilities.html#Dancer).
+Chimerist's <ClassSkill name="Consume" /> keys off spell damage - but only spells, not chants, pulses, or other magic damage.
+Darkblade's <ClassSkill name="Agony" /> is more forgiving on source, but requires a Bond.
+Entropist's <ClassSkill name="Absorb MP" /> depends on taking damage.
+This is random without some kind of taunt such as <Rule name="Dancer" label="Dancer's Peacock Dance" />
 
 Gourmet and Floralist both have ways of restoring MP.
 The Gourmet option is random and depends on class-specific resources.
-[Made With Love](https://crystools.smug.cat/classes.html#Made%20with%20Love) can greatly magnify both MP and HP delicacies, if you get them.
-[Floralist's Golden Gingko](https://crystools.smug.cat/abilities.html#Floralist) benefits the whole party automatically.
+<ClassSkill name="Made with Love" /> can greatly magnify both MP and HP delicacies, if you get them.
+<Rule name="Floralist" label="Floralist's Golden Gingko" /> benefits the whole party automatically.
 It won't break even for you without Chloromancy 5+, though.
 
-Wayfarer's [Side By Side](https://crystools.smug.cat/heroics.html#Side%20by%20Side) Heroic skill
+Wayfarer's <HeroicSkill name="Side by Side" /> Heroic skill
 regains MP for both character and pet when you use a pet ability.
 This can be useful if you have a healing pet (for example).
 
@@ -44,7 +44,7 @@ How about **MP-restoring items**, other than Elixirs?
 Tinkerers and Gourmets can work on Projects that do damage or provide healing (main book p. 136).
 It doesn't explicitly say that a Project can restore MP. Since 3 IP can restore the same amount of MP as HP, I'd allow it.
 At low levels, this is _expensive_ - a consumable Project that restored 30 MP would cost 400 z.
-Tinkerer's [Visionary](https://crystools.smug.cat/classes.html#Visionary)
+Tinkerer's <ClassSkill name="Visionary" />
 and the Gourmet's Dungeon Chef Heroic skill from the [playtest material](https://www.patreon.com/roosterema/posts/fabula-ultima-46567344)
 both reduce Project costs.
 The end result can be carried and used at any time.
