@@ -1,6 +1,6 @@
 ---
 import { Image } from "astro:assets";
-import { getCollection, getEntry, render } from "astro:content";
+import { getEntry, render } from "astro:content";
 
 import Top from "@/layouts/Top.astro";
 import ContainerWithMenu from "@/components/ContainerWIthMenu.astro";
@@ -9,7 +9,7 @@ import CafeMenuContainer from "@/components/CafeMenuContainer.astro";
 import CafeMenuItem from "@/components/CafeMenuItem.astro";
 
 export async function getStaticPaths() {
-  const games = await getCollection("games");
+  const games = await getGames();
   return games.map((entry) => ({
     params: { game: entry.id },
   }));
