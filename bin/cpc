@@ -27,8 +27,9 @@ slugify () {
 }
 
 showHelp() {
-    echo "Usage: cpc new <post title>    - Creates a new blog post"
-    echo "           images <blog id>    - Downloads and processes image files"
+    echo "Usage: cpc new <post title>                     - Creates a new blog post"
+    echo "           newimage <blog id> <url> <filename>  - Add an image file to a blog"
+    echo "           images <blog id>                     - Downloads and processes image files"
 }
 
 newBlogPost () {
@@ -53,6 +54,12 @@ newBlogPost () {
     echo "Created $DATEDIR/$SLUG"
 }
 
+newImage() {
+    IFOLDER=$SRC_BLOG_ROOT/$1
+    cat $IFOLDER/images.json | jq --arg url "$2" --arg filename "$3" '. += [{"url": $url, "filename": $filename, "postprocessing": ""}]' > $IFOLDER/images.json2
+    mv $IFOLDER/images.json2 $IFOLDER/images.json
+}
+
 processImages() {
     IFOLDER=$SRC_BLOG_ROOT/$1
     cat $IFOLDER/images.json | jq -r '.[]|[.url, .filename, .postprocessing] | @tsv' | \
@@ -72,11 +79,16 @@ case ${1} in
         showHelp
         exit
     ;;
-    new | newblog )
+    new | newblog | newBlog )
         newBlogPost "$2"
         exit
     ;;
-    images | processimages )
+    newimage | newImage )
+        newImage "$2" "$3" "$4"
+        processImages "$2"
+        exit
+    ;;
+    images | processimages | processImages )
         processImages "$2"
         exit
     ;;
