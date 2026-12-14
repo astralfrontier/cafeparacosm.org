@@ -16,7 +16,10 @@ if (id) {
   entry = await getEntry('wiki', id);
 } else if (name) {
   const lc = name.toLocaleLowerCase();
-  const entries = await getCollection('wiki', ({data}) => data.name.toLocaleLowerCase() == lc);
+  const entries = await getCollection(
+    'wiki',
+    ({ data }) => data.name.toLocaleLowerCase() == lc,
+  );
   if (entries.length == 1) {
     key = name;
     entry = entries[0];
@@ -28,7 +31,8 @@ if (id) {
 }
 
 if (!entry) {
-    throw new Error(`Wiki entry not found: ${key}`);
+  throw new Error(`Wiki entry not found: ${key}`);
 }
 ---
+
 <a href={`/wiki/${entry.id}/`}>{entry.data.name}</a>

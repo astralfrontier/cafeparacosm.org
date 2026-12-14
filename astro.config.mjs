@@ -15,31 +15,32 @@ export default defineConfig({
   fonts: [
     {
       provider: fontProviders.fontsource(),
-      name: "Merienda",
-      cssVariable: "--font-merienda"
+      name: 'Merienda',
+      cssVariable: '--font-merienda',
     },
     {
       provider: fontProviders.fontsource(),
-      name: "Nunito Sans",
-      cssVariable: "--font-nunito-sans"
+      name: 'Nunito Sans',
+      cssVariable: '--font-nunito-sans',
     },
     {
       provider: fontProviders.fontsource(),
-      name: "Oswald",
-      cssVariable: "--font-oswald"
-    }
+      name: 'Oswald',
+      cssVariable: '--font-oswald',
+    },
   ],
   integrations: [
-    mdx(), react(),
+    mdx(),
+    react(),
     astroBrokenLinksChecker({
       checkExternalLinks: false,
-      throwError: true
+      throwError: true,
     }),
     purgecss(),
     playformCompress(),
-    compressor()
+    compressor(),
   ],
   vite: {
-    plugins: [yaml()]
-  }
+    plugins: [yaml()],
+  },
 });

@@ -357,7 +357,7 @@
 - id: IOU
   url: http://www.sjgames.com/gurps/books/IOU/
 - skip: true
-  id: 'IOU: It''s Not Just a Game'
+  id: "IOU: It's Not Just a Game"
   url: http://www.sjgames.com/gurps/books/itsnotjustagame/
 - skip: true
   id: IST Kingston
@@ -381,7 +381,7 @@
   url: http://www.sjgames.com/gurps/books/locations/hellsgate/
 - id: 'Locations: Metro of Madness'
   url: http://www.sjgames.com/gurps/books/locations/metroofmadness/
-- id: 'Locations: St. George''s Cathedral'
+- id: "Locations: St. George's Cathedral"
   url: http://www.sjgames.com/gurps/books/locations/stgeorgescathedral/
 - id: 'Locations: Tower of Octavius'
   url: http://www.sjgames.com/gurps/books/locations/towerofoctavius/
@@ -922,7 +922,7 @@
 - id: WWII
   url: http://www.sjgames.com/gurps/books/ww2/
 - skip: true
-  id: 'WWII: All the King''s Men'
+  id: "WWII: All the King's Men"
   url: http://www.sjgames.com/gurps/books/ww2/allthekingsmen/
 - skip: true
   id: 'WWII: Dogfaces'
@@ -946,7 +946,7 @@
   id: 'WWII: Leyte Gulf'
   url: http://www.sjgames.com/gurps/ww2/leytegulf/
 - skip: true
-  id: 'WWII: Michael''s Army'
+  id: "WWII: Michael's Army"
   url: http://www.sjgames.com/gurps/ww2/michaelsarmy/
 - skip: true
   id: 'WWII: Motor Pool'

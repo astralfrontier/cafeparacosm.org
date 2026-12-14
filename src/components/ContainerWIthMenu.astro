@@ -1,11 +1,11 @@
 ---
-import { getBlog, getTags } from "@/utilities";
-import CafeMenuContainer from "./CafeMenuContainer.astro";
-import CafeMenuItem from "./CafeMenuItem.astro";
-import BlogList from "./BlogList.astro";
+import { getBlog, getTags } from '@/utilities';
+import CafeMenuContainer from './CafeMenuContainer.astro';
+import CafeMenuItem from './CafeMenuItem.astro';
+import BlogList from './BlogList.astro';
 
 interface Props {
-    blogId?: string;
+  blogId?: string;
 }
 
 const { blogId } = Astro.props;
@@ -17,42 +17,49 @@ const tags = await getTags();
 ---
 
 <style>
-    @media screen and (min-width: 1280px) {
-        .top {
-            display: grid;
-            gap: 1em;
-            grid-template-columns: 16rem 1fr 16rem;
-            grid-template-areas:
-                "sidebarleft main sidebarright";
-        }
-
-        .sidebarleft {
-            grid-area: sidebarleft;
-        }
-
-        .sidebarright {
-            grid-area: sidebarright;
-        }
-
-        .main {
-            grid-area: main;
-        }
+  @media screen and (min-width: 1280px) {
+    .top {
+      display: grid;
+      gap: 1em;
+      grid-template-columns: 16rem 1fr 16rem;
+      grid-template-areas: 'sidebarleft main sidebarright';
     }
+
+    .sidebarleft {
+      grid-area: sidebarleft;
+    }
+
+    .sidebarright {
+      grid-area: sidebarright;
+    }
+
+    .main {
+      grid-area: main;
+    }
+  }
 </style>
 <div class="top">
-    <div class="main"><slot /></div>
-    <div class="sidebarright"><slot name="sidebarright" /></div>
-    <div class="sidebarleft">
-        <CafeMenuContainer padded={true}>
-            <CafeMenuItem name="Home" href="/"></CafeMenuItem>
-            <CafeMenuItem name="Blog" href="/blog/1">
-                <BlogList blogs={blog}></BlogList>
-            </CafeMenuItem>
-            <CafeMenuItem name="Tags">
-                <ul>
-                    {tags.map(tag => <li><a href={`/tags/${tag.id}`}>{tag.data.name}</a></li>)}
-                </ul>
-            </CafeMenuItem>
-        </CafeMenuContainer>
-    </div>
+  <div class="main">
+    <slot />
+  </div>
+  <div class="sidebarright">
+    <slot name="sidebarright" />
+  </div>
+  <div class="sidebarleft">
+    <CafeMenuContainer padded={true}>
+      <CafeMenuItem name="Home" href="/" />
+      <CafeMenuItem name="Blog" href="/blog/1">
+        <BlogList blogs={blog} />
+      </CafeMenuItem>
+      <CafeMenuItem name="Tags">
+        <ul>
+          {tags.map((tag) => (
+            <li>
+              <a href={`/tags/${tag.id}`}>{tag.data.name}</a>
+            </li>
+          ))}
+        </ul>
+      </CafeMenuItem>
+    </CafeMenuContainer>
+  </div>
 </div>

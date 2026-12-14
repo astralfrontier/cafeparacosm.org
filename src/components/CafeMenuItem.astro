@@ -1,35 +1,38 @@
 ---
 interface Props {
-    name: string;
-    price?: string;
-    href?: string;
-    external?: boolean;
+  name: string;
+  price?: string;
+  href?: string;
+  external?: boolean;
 }
 const { name, price, href, external = false } = Astro.props;
-const externalProps = external ? {target: "_blank"} : {};
+const externalProps = external ? { target: '_blank' } : {};
 ---
+
 <style>
-    h4.cafemenuitem {
-        display: flex;
-        justify-content: space-between;
-        align-items: top;
-    }
-    a.cafemenuitem {
-        text-decoration: none;
-    }
-    a.cafemenuitem:hover {
-        text-decoration: underline;
-        cursor: pointer;
-    }
+  h4.cafemenuitem {
+    display: flex;
+    justify-content: space-between;
+    align-items: top;
+  }
+  a.cafemenuitem {
+    text-decoration: none;
+  }
+  a.cafemenuitem:hover {
+    text-decoration: underline;
+    cursor: pointer;
+  }
 </style>
 <div>
-    <hgroup>
-        <a class="cafemenuitem" href={href} {...externalProps}>
-            <h4 class="cafemenuitem">
-                <span>{name}</span>
-                <span>{price}</span>
-            </h4>
-        </a>
-        <div><slot /></div>
-    </hgroup>
+  <hgroup>
+    <a class="cafemenuitem" href={href} {...externalProps}>
+      <h4 class="cafemenuitem">
+        <span>{name}</span>
+        <span>{price}</span>
+      </h4>
+    </a>
+    <div>
+      <slot />
+    </div>
+  </hgroup>
 </div>

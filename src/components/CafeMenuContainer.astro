@@ -1,22 +1,22 @@
 ---
 interface Props {
-    bordered?: boolean;
-    padded?: boolean;
+  bordered?: boolean;
+  padded?: boolean;
 }
 
 const { bordered = true, padded = false } = Astro.props;
 ---
 
 <style>
-    .bordered {
-        border: thin solid #000;
-        margin-bottom: 1rem;
-    }
+  .bordered {
+    border: thin solid #000;
+    margin-bottom: 1rem;
+  }
 
-    .padded {
-        padding: 1rem;
-    }
+  .padded {
+    padding: 1rem;
+  }
 </style>
 <div class=`${bordered && 'bordered'} ${padded && 'padded'}`>
-    <slot />
+  <slot />
 </div>

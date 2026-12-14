@@ -1,12 +1,12 @@
 ---
-import { Image } from "astro:assets";
-import { getEntry, render } from "astro:content";
+import { Image } from 'astro:assets';
+import { getEntry, render } from 'astro:content';
 
-import Top from "@/layouts/Top.astro";
-import ContainerWithMenu from "@/components/ContainerWIthMenu.astro";
-import { getGames } from "@/utilities";
-import CafeMenuContainer from "@/components/CafeMenuContainer.astro";
-import CafeMenuItem from "@/components/CafeMenuItem.astro";
+import Top from '@/layouts/Top.astro';
+import ContainerWithMenu from '@/components/ContainerWIthMenu.astro';
+import { getGames } from '@/utilities';
+import CafeMenuContainer from '@/components/CafeMenuContainer.astro';
+import CafeMenuItem from '@/components/CafeMenuItem.astro';
 
 export async function getStaticPaths() {
   const games = await getGames();
@@ -16,13 +16,15 @@ export async function getStaticPaths() {
 }
 
 const { game } = Astro.params;
-const entry = await getEntry("games", game);
+const entry = await getEntry('games', game);
 if (!entry) {
   throw new Error(`No game with ID ${game}`);
 }
 const { Content } = await render(entry);
 
-const games = (await getGames()).filter(otherGame => otherGame.id !== entry.id);
+const games = (await getGames()).filter(
+  (otherGame) => otherGame.id !== entry.id,
+);
 ---
 
 <style>

@@ -1,32 +1,41 @@
-import { getCollection, getEntry, type CollectionEntry } from "astro:content";
-import { ascend, descend, sortWith } from "ramda";
-import siteConfig from "@/site-config.ts"
+import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
+import { ascend, descend, sortWith } from 'ramda';
+import siteConfig from '@/site-config.ts';
 
 // Sort content by ID, e.g. game names
-const sortByIdAscending = sortWith([ascend((i: CollectionEntry<'games'>) => i.id)]);
+const sortByIdAscending = sortWith([
+  ascend((i: CollectionEntry<'games'>) => i.id),
+]);
 
 // Sort blog posts, newest first
-const sortByDateDescending = sortWith([descend((i: CollectionEntry<'blog'>) => i.data.date.getTime())]);
+const sortByDateDescending = sortWith([
+  descend((i: CollectionEntry<'blog'>) => i.data.date.getTime()),
+]);
 
 // Sort tag names ascending by name
-const sortByNameAscending = sortWith([ascend((i: CollectionEntry<'tags'>) => i.data.name)]);
+const sortByNameAscending = sortWith([
+  ascend((i: CollectionEntry<'tags'>) => i.data.name),
+]);
 
 let blogPosts: CollectionEntry<'blog'>[];
 
-let blogPostsByTag: Record<string,CollectionEntry<'blog'>[]> = {};
+let blogPostsByTag: Record<string, CollectionEntry<'blog'>[]> = {};
 
 let games: CollectionEntry<'games'>[];
 
 let tags: CollectionEntry<'tags'>[];
 
-const hasTag = (tag: string) => (entry: CollectionEntry<'blog'>) => entry.data.tags?.some(tagEntry => tagEntry.id === tag);
+const hasTag = (tag: string) => (entry: CollectionEntry<'blog'>) =>
+  entry.data.tags?.some((tagEntry) => tagEntry.id === tag);
 
 // Return blog posts, newest first
 export async function getBlog() {
   if (!siteConfig.blog?.enabled) {
     return [];
   } else if (blogPosts === undefined) {
-    blogPosts = await sortByDateDescending(await getCollection("blog", ({ data }) => data.draft != true));
+    blogPosts = await sortByDateDescending(
+      await getCollection('blog', ({ data }) => data.draft != true),
+    );
   }
   return blogPosts;
 }

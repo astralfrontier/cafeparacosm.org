@@ -1,9 +1,9 @@
 ---
-import { getEntry } from "astro:content";
-import Top from "@/layouts/Top.astro";
-import BlogList from "@/components/BlogList.astro";
-import ContainerWithMenu from "@/components/ContainerWIthMenu.astro";
-import { getBlogByTag, getTags } from "@/utilities";
+import { getEntry } from 'astro:content';
+import Top from '@/layouts/Top.astro';
+import BlogList from '@/components/BlogList.astro';
+import ContainerWithMenu from '@/components/ContainerWIthMenu.astro';
+import { getBlogByTag, getTags } from '@/utilities';
 
 export async function getStaticPaths() {
   const tags = await getTags();
@@ -14,15 +14,18 @@ export async function getStaticPaths() {
 
 const { id } = Astro.params;
 
-const entry = await getEntry("tags", id);
+const entry = await getEntry('tags', id);
 if (!entry) {
-    throw new Error(`Unknown tag: ${id}`);
+  throw new Error(`Unknown tag: ${id}`);
 }
 
 const posts = await getBlogByTag(entry.id);
 ---
 
-<Top title={`Tag: ${entry.data.name}`} description={`Blog posts tagged ${entry.id}`}>
+<Top
+  title={`Tag: ${entry.data.name}`}
+  description={`Blog posts tagged ${entry.id}`}
+>
   <ContainerWithMenu>
     <hgroup>
       <h1>{entry.data.name}</h1>

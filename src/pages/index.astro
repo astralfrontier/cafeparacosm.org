@@ -1,14 +1,14 @@
 ---
-import { take } from "ramda";
-import { getBlog, getGames } from "@/utilities.ts";
+import { take } from 'ramda';
+import { getBlog, getGames } from '@/utilities.ts';
 
-import Top from "@/layouts/Top.astro";
-import CafeMenuSection from "@/components/CafeMenuSection.astro";
-import CafeMenuItem from "@/components/CafeMenuItem.astro";
-import CafeMenuContainer from "@/components/CafeMenuContainer.astro";
+import Top from '@/layouts/Top.astro';
+import CafeMenuSection from '@/components/CafeMenuSection.astro';
+import CafeMenuItem from '@/components/CafeMenuItem.astro';
+import CafeMenuContainer from '@/components/CafeMenuContainer.astro';
 
-import siteConfig from "@/site-config";
-import BlogList from "@/components/BlogList.astro";
+import siteConfig from '@/site-config';
+import BlogList from '@/components/BlogList.astro';
 
 const blog = await getBlog();
 const games = await getGames();

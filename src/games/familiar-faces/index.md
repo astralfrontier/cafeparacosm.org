@@ -1,6 +1,6 @@
 ---
-name: "Familiar Faces"
-summary: "A tool to create interesting NPCs. It focuses on emotion, motivation, and conflicts."
+name: 'Familiar Faces'
+summary: 'A tool to create interesting NPCs. It focuses on emotion, motivation, and conflicts.'
 image: ./ewqRfA.png
 files:
   - name: Familiar Faces (PDF)

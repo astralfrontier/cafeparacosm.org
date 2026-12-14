@@ -1,9 +1,15 @@
-import { useCallback, useEffect, useMemo, useState, type ChangeEvent } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+  type ChangeEvent,
+} from 'react';
 
-import styles from "./GurpsMashupClient.module.scss";
+import styles from './GurpsMashupClient.module.scss';
 
 interface GurpsMashupProps {
-  books: any[]
+  books: any[];
 }
 
 function randomValue(maxValue: number) {
@@ -15,13 +21,16 @@ function randomElements(maxValue: number, count: number): number[] {
   while (values.size < count) {
     values.add(randomValue(maxValue));
   }
-  return [...values.values()]
+  return [...values.values()];
 }
 
 function GurpsMashupBook(props: any) {
   const { book } = props;
 
-  const imageSource = useMemo(() => `${book.data.url}img/cover_sm.jpg`, [book.data.url]);
+  const imageSource = useMemo(
+    () => `${book.data.url}img/cover_sm.jpg`,
+    [book.data.url],
+  );
 
   return (
     <div className={styles.book}>
@@ -32,7 +41,7 @@ function GurpsMashupBook(props: any) {
         </a>
       </p>
     </div>
-  )
+  );
 }
 
 export default function GurpsMashupClient(props: GurpsMashupProps) {
@@ -42,18 +51,19 @@ export default function GurpsMashupClient(props: GurpsMashupProps) {
   const [selectedBookIds, setSelectedBookIds] = useState<number[]>([]);
 
   useEffect(() => {
-    setSelectedBookIds(randomElements(books.length, bookCount))
-  }, [bookCount, setBookCount])
+    setSelectedBookIds(randomElements(books.length, bookCount));
+  }, [bookCount, setBookCount]);
 
-  const onRefreshClicked = useCallback(() => 
-    setSelectedBookIds(randomElements(books.length, bookCount)),
-    [books, bookCount]
-  )
- 
-  const onBookCountChanged = useCallback((e: ChangeEvent<HTMLSelectElement>) => 
-    setBookCount(parseInt(e.target.value)),
-    [setBookCount]
-  )
+  const onRefreshClicked = useCallback(
+    () => setSelectedBookIds(randomElements(books.length, bookCount)),
+    [books, bookCount],
+  );
+
+  const onBookCountChanged = useCallback(
+    (e: ChangeEvent<HTMLSelectElement>) =>
+      setBookCount(parseInt(e.target.value)),
+    [setBookCount],
+  );
 
   return (
     <div className={styles.gmgrid}>
@@ -65,11 +75,11 @@ export default function GurpsMashupClient(props: GurpsMashupProps) {
           <option value={4}>4 Books</option>
         </select>
       </div>
-      {selectedBookIds.map(i =>
+      {selectedBookIds.map((i) => (
         <div>
           <GurpsMashupBook book={books[i]} />
         </div>
-      )}
+      ))}
     </div>
-  )
+  );
 }

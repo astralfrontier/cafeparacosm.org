@@ -1,9 +1,9 @@
 ---
-import { getEntries, render } from "astro:content";
-import { getBlog, getBlogById } from "@/utilities.ts";
-import Top from "@/layouts/Top.astro";
-import ContainerWithMenu from "@/components/ContainerWIthMenu.astro";
-import Tag from "@/components/Tag.astro";
+import { getEntries, render } from 'astro:content';
+import { getBlog, getBlogById } from '@/utilities.ts';
+import Top from '@/layouts/Top.astro';
+import ContainerWithMenu from '@/components/ContainerWIthMenu.astro';
+import Tag from '@/components/Tag.astro';
 
 export async function getStaticPaths() {
   const blog = await getBlog();
@@ -15,7 +15,7 @@ export async function getStaticPaths() {
 const { id } = Astro.params;
 
 const entry = await getBlogById(id);
-const tags = entry.data.tags ? (await getEntries(entry.data.tags)) : [];
+const tags = entry.data.tags ? await getEntries(entry.data.tags) : [];
 const { Content } = await render(entry);
 ---
 
@@ -36,9 +36,11 @@ const { Content } = await render(entry);
             <em>Posted on {entry.data.date.toLocaleDateString()}</em>
           </small>
         </span>
-        {tags.map(tag => 
-          <span><Tag tag={tag} /></span>
-        )}
+        {tags.map((tag) => (
+          <span>
+            <Tag tag={tag} />
+          </span>
+        ))}
       </p>
     </hgroup>
     <Content />
