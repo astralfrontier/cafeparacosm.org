@@ -68,12 +68,13 @@ export default function GurpsMashupClient(props: GurpsMashupProps) {
   return (
     <div className={styles.gmgrid}>
       <div>
-        <button onClick={onRefreshClicked}>Refresh</button>
         <select value={bookCount} onChange={onBookCountChanged}>
           <option value={2}>2 Books</option>
           <option value={3}>3 Books</option>
           <option value={4}>4 Books</option>
         </select>
+        <hr />
+        <button onClick={onRefreshClicked}>Refresh</button>
       </div>
       {selectedBookIds.map((i) => (
         <div>

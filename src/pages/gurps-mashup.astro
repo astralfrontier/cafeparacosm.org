@@ -1,0 +1,28 @@
+---
+import ContainerWithMenu from "@/components/ContainerWithMenu.astro";
+import GurpsMashup from "@/components/GurpsMashup.astro";
+import Top from "@/layouts/Top.astro";
+---
+
+<Top title="GURPS Mashup">
+    <ContainerWithMenu>
+        <p>
+            GURPS is a game system with a long history.
+            One of its best features is the huge library of sourcebooks created for it.
+            These cover specific settings (e.g. Transhuman Space, Banestorm),
+            general locations (e.g. Ancient China, Mars),
+            or broad topics (e.g. Martial Arts, Magic, Dinosaurs).
+        </p>
+        <p>
+            The thing is, you can create some really interesting ideas for a game
+            by <i>combining</i> two or more sourcebooks.
+            What about Dinosaurs in Ancient China?
+            Or Magic on Mars?
+            Games like <b>Shadowrun</b> started with this sort of crossover concept
+            (Fantasy and Cyberpunk in this case).
+            You don't have to play the result in GURPS, either -
+            the sourcebooks can be used, to some degree, in any system.
+        </p>
+        <GurpsMashup />
+    </ContainerWithMenu>
+</Top>
