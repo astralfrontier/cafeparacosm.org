@@ -1,18 +1,21 @@
 ---
 import { nth } from 'ramda';
+import siteConfig from '@/site-config';
+import { getBlog } from '@/utilities.ts';
 import Top from '@/layouts/Top.astro';
 import BlogList from '@/components/BlogList.astro';
-import { getBlog } from '@/utilities.ts';
 import ContainerWIthMenu from '@/components/ContainerWIthMenu.astro';
 
 interface Props {
   page: any;
 }
 
+const pagesize = siteConfig.blog?.pagesize || 10;
+
 export async function getStaticPaths({ paginate }: { paginate: any }) {
   const blog = await getBlog();
   const posts = blog.map((entry) => ({ id: entry.id }));
-  return paginate(posts, { pageSize: 10 });
+  return paginate(posts, { pageSize: pagesize });
 }
 
 const { page } = Astro.props;

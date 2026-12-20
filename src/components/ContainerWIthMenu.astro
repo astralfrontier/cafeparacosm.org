@@ -1,4 +1,5 @@
 ---
+import siteConfig from '@/site-config';
 import { getBlog, getTags } from '@/utilities';
 import CafeMenuContainer from './CafeMenuContainer.astro';
 import CafeMenuItem from './CafeMenuItem.astro';
@@ -8,12 +9,27 @@ interface Props {
   blogId?: string;
 }
 
-const { blogId } = Astro.props;
+const pagesize = siteConfig.blog?.pagesize || 10;
+//const BLOG_SLICE_SIZE = Math.floor(pagesize / 2); // Default slice is in the middle of the page size
+
+// const { blogId } = Astro.props;
 
 const blog = await getBlog();
 const tags = await getTags();
 
-// TODO: center blog list around selected iD
+// const indexOfCurrentBlog = blog.findIndex(post => post.id === blogId);
+// if (blogId && indexOfCurrentBlog == -1) {
+//   throw new Error(`blogId ${blogId} was provided but not found`);
+// }
+
+// TODO: widen the slice if it's being clipped
+// const blogSlice = blog.slice(
+//   Math.max(0, indexOfCurrentBlog - BLOG_SLICE_SIZE),
+//   Math.min(blog.length - 1, indexOfCurrentBlog + BLOG_SLICE_SIZE)
+// )
+
+// TODO: center the list of blog posts at the current blog
+const blogSlice = blog;
 ---
 
 <style>
@@ -49,7 +65,7 @@ const tags = await getTags();
     <CafeMenuContainer padded={true}>
       <CafeMenuItem name="Home" href="/" />
       <CafeMenuItem name="Blog" href="/blog/1">
-        <BlogList blogs={blog} />
+        <BlogList blogs={blogSlice} />
       </CafeMenuItem>
       <CafeMenuItem name="Tags">
         <ul>
