@@ -66,7 +66,7 @@ export default function GurpsMashupClient(props: GurpsMashupProps) {
   );
 
   return (
-    <div className={styles.gmgrid}>
+    <div className="grid">
       <div>
         <select value={bookCount} onChange={onBookCountChanged}>
           <option value={2}>2 Books</option>
