@@ -1,12 +1,12 @@
 ---
 import MaybeHref from './MaybeHref.astro';
 
-interface Props {
-  prevname?: string;
-  prevhref?: string;
+export interface Props {
+  prevname: string | undefined;
+  prevhref: string | undefined;
   label?: string;
-  nextname?: string;
-  nexthref?: string;
+  nextname: string | undefined;
+  nexthref: string | undefined;
 }
 
 const { prevname, prevhref, label, nextname, nexthref } = Astro.props;
@@ -17,6 +17,10 @@ const { prevname, prevhref, label, nextname, nexthref } = Astro.props;
     display: flex;
     justify-content: space-between;
     align-items: top;
+  }
+
+  .paginationbar:not(:nth-last-child(1)) {
+    margin-bottom: 1rem;
   }
   
   .paginationcell {

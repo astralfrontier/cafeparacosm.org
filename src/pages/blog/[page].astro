@@ -4,10 +4,8 @@ import siteConfig from '@/site-config';
 import { getBlog } from '@/utilities.ts';
 import Top from '@/layouts/Top.astro';
 import BlogList from '@/components/BlogList.astro';
-import ContainerWIthMenu from '@/components/ContainerWIthMenu.astro';
-import PaginationBar from '@/components/PaginationBar.astro';
-import CafeMenuSection from '@/components/CafeMenuSection.astro';
-import CafeMenuContainer from '@/components/CafeMenuContainer.astro';
+import ContainerWithMenu from '@/components/ContainerWithMenu.astro';
+import PaginationBars from '@/components/PaginationBars.astro';
 
 interface Props {
   page: any;
@@ -33,34 +31,30 @@ const description = `Blog posts from ${oldest} to ${newest}`;
 ---
 
 <Top title=`Blog page ${page.currentPage}` description={description}>
-  <ContainerWIthMenu>
+  <ContainerWithMenu>
     <hgroup>
       <h1>Blog page {page.currentPage}</h1>
       <p>{description}</p>
     </hgroup>
     <BlogList blogs={posts} expanded={true} />
-  </ContainerWIthMenu>
-  <div class="container">
-    <CafeMenuContainer padded={true}>
-      <PaginationBar
-        label="Blog Posts"
-        prevname={
-          page.currentPage > 1 ? `Page ${page.currentPage - 1}` : undefined
-        }
-        prevhref={
-          page.currentPage > 1 ? `/blog/${page.currentPage - 1}` : undefined
-        }
-        nextname={
+  </ContainerWithMenu>
+  <PaginationBars
+    rows={[
+      {
+        label: 'Blog Posts',
+        prevname:
+          page.currentPage > 1 ? `Page ${page.currentPage - 1}` : undefined,
+        prevhref:
+          page.currentPage > 1 ? `/blog/${page.currentPage - 1}` : undefined,
+        nextname:
           page.currentPage < page.lastPage
             ? `Page ${page.currentPage + 1}`
-            : undefined
-        }
-        nexthref={
+            : undefined,
+        nexthref:
           page.currentPage < page.lastPage
             ? `/blog/${page.currentPage + 1}`
-            : undefined
-        }
-      />
-    </CafeMenuContainer>
-  </div>
+            : undefined,
+      },
+    ]}
+  />
 </Top>

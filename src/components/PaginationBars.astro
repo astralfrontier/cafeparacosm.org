@@ -1,0 +1,35 @@
+---
+import PaginationBar, {
+  type Props as PaginationBarProps,
+} from '@/components/PaginationBar.astro';
+import CafeMenuContainer from './CafeMenuContainer.astro';
+
+interface Props {
+  rows: PaginationBarProps[];
+}
+
+const { rows } = Astro.props;
+
+const hasAnyRowsWithData =
+  rows &&
+  rows.length > 0 &&
+  rows.some(
+    (row) => row.prevhref || row.prevname || row.nexthref || row.nextname,
+  );
+---
+
+{hasAnyRowsWithData && (
+  <div class="container">
+    <CafeMenuContainer padded={true}>
+      {rows.filter(row => row.prevhref || row.prevname || row.nexthref || row.nextname).map((row) => (
+        <PaginationBar
+          label={row.label}
+          prevname={row.prevname}
+          prevhref={row.prevhref}
+          nextname={row.nextname}
+          nexthref={row.nexthref}
+        />
+      ))}
+    </CafeMenuContainer>
+  </div>
+)}
