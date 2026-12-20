@@ -13,6 +13,7 @@ interface Props {
 const pagesize = siteConfig.blog?.pagesize || 10;
 
 export async function getStaticPaths({ paginate }: { paginate: any }) {
+  const pagesize = siteConfig.blog?.pagesize || 10;
   const blog = await getBlog();
   const posts = blog.map((entry) => ({ id: entry.id }));
   return paginate(posts, { pageSize: pagesize });
