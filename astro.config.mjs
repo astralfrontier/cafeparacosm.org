@@ -6,7 +6,11 @@ import playformCompress from '@playform/compress';
 import compressor from 'astro-compressor';
 import purgecss from 'astro-purgecss';
 
+import { unified } from "@astrojs/markdown-remark";
 import mdx from '@astrojs/mdx';
+import rehypeMdxToc from "rehype-mdx-toc";
+import rehypeSlug from "rehype-slug";
+import rehypeExternalLinks from "rehype-external-links";
 import react from '@astrojs/react';
 import yaml from '@rollup/plugin-yaml';
 
@@ -29,6 +33,21 @@ export default defineConfig({
       cssVariable: '--font-oswald',
     },
   ],
+  markdown: {
+    processor: unified({
+      rehypePlugins: [
+        rehypeSlug,
+        rehypeMdxToc, 
+        [
+          rehypeExternalLinks,
+          {
+            target: "\_blank",
+            rel: ["noopener", "noreferrer", "external"],
+          },
+        ],
+      ]
+    }),
+  },
   integrations: [
     mdx(),
     react(),
