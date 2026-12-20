@@ -1,4 +1,5 @@
 ---
+import { take } from 'ramda';
 import siteConfig from '@/site-config';
 import { getBlog, getTags } from '@/utilities';
 import CafeMenuContainer from './CafeMenuContainer.astro';
@@ -29,7 +30,7 @@ const tags = await getTags();
 // )
 
 // TODO: center the list of blog posts at the current blog
-const blogSlice = blog;
+const blogSlice = take(pagesize, blog);
 ---
 
 <style>
