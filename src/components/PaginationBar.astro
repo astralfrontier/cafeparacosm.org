@@ -1,0 +1,48 @@
+---
+import MaybeHref from './MaybeHref.astro';
+
+interface Props {
+  prevname?: string;
+  prevhref?: string;
+  label?: string;
+  nextname?: string;
+  nexthref?: string;
+}
+
+const { prevname, prevhref, label, nextname, nexthref } = Astro.props;
+---
+
+<style>
+  .paginationbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: top;
+  }
+  
+  .paginationcell {
+    width: 33%;
+    flex-shrink: 0;
+    flex-basis: 33%;
+  }
+
+  .paginationleft {
+    text-align: left;
+  }
+
+  .paginationcenter {
+    text-align: center;
+  }
+
+  .paginationright {
+    text-align: right;
+  }
+</style>
+<div class="paginationbar">
+  <div class="paginationcell paginationleft">
+    <MaybeHref name={prevname} href={prevhref} />
+  </div>
+  {label && <div class="paginationcell paginationcenter">{label}</div>}
+  <div class="paginationcell paginationright">
+    <MaybeHref name={nextname} href={nexthref} />
+  </div>
+</div>

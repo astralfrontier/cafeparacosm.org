@@ -1,0 +1,17 @@
+---
+interface Props {
+    name?: string;
+    href?: string;
+}
+
+// TODO: alternative styling, e.g. bold
+// TODO: target=_blank
+
+const { name, href } = Astro.props;
+---
+
+{href ? 
+<a href={href}>{name}</a>
+:
+<>{name}</>
+}
