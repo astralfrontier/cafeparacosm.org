@@ -7,7 +7,7 @@ tags:
   - fabula-ultima
 ---
 
-import { ClassSkill } from '@/components/crystools';
+import { ClassSkill, Rule } from '@/components/crystools';
 
 **Dewdrop Valley** is a mini-atlas for Fabula Ultima.
 It's not a complete survey of a genre, such as the High Fantasy or Natural Fantasy Atlases.
@@ -165,8 +165,8 @@ Equipment: none.
 
 BASIC ATTACKS
 
-- **Dozens of Tiny Claws** ♦ [DEX+MIG]+1 ♦ [HR + 5] physical damage - Melee, multi (2)
-- **Maniacal Squirrel Divebomb** ♦ [DEX + DEX]+1 ♦ [HR + 5] physical damage - Ranged
+- **Dozens of Tiny Claws** ♦ [DEX + MIG] +1 ♦ [HR + 5] physical damage - Melee, multi (2)
+- **Maniacal Squirrel Divebomb** ♦ [DEX + DEX] +1 ♦ [HR + 5] physical damage - Ranged
 
 SPECIAL RULES
 
@@ -175,6 +175,30 @@ SPECIAL RULES
 - **Pack Attack** ♦ When an ally the Bandit Beasts can see misses all targets with an attack,
   the Bandit Beasts gain a +3 bonus to the next Check they perform during the current scene.
   This effect is not cumulative.
+
+</article>
+
+<article>
+**Boss Bull**
+
+LV 12 ♦ Beast  
+The leader of the bandits - an angry bull with intimidating horns.  
+Typical Traits: bandit, bully, cursed, horns.
+
+DEX d8 ♦ INS d6 ♦ MIG d10 ♦ WLP d8  
+HP 90 / 45 ♦ MP 60 ♦ Init. 7  
+DEF +3 ♦ M.DEF +3  
+Affinities: Resistant to Earth and Fire  
+Equipment: none.
+
+BASIC ATTACKS
+
+- **Careless Charge** ♦ [MIG + MIG] +2 ♦ [HR + 10] physical damage - Melee, multi (2). Targets struck by the charge are dazed.
+- **Goring Horns** ♦ [DEX + MIG] +2 ♦ [HR + 15] physical damage - Melee.
+
+SPECIAL RULES
+
+- **Seeing Red** ⬥ If any character prominently displays the color red (e.g. via clothing), Boss Bull must include them in any attacks he makes.
 
 </article>
 
@@ -250,9 +274,15 @@ or given the Dark Druid the means to control the Goddess.
 If this is the case, the cutscene could reveal this fact -
 or the GM might prefer to reveal it later.
 
-### Rare items
+### Treasure and Rare items
 
-**Unfinished Plowshare** ♦ - Weapon (Sword), 1200z, One-handed, Melee, Martial.
+**Grandma's Secret Recipe** - Consumable, 320z. A hand-written note, wrinkled with time and frequent consultation.
+If you are a Gourmet, you may unlearn a single entry from your <Rule name="Cookbook" />.
+
+**Steam Hammer** - Weapon (Heavy), 400z, Two-Handed, Melee. [DEX + MIG] +2, [HR + 7] fire or ice.
+Once at any time during your turn, you may choose whether this weapon does fire or ice damage.
+
+**Unfinished Plowshare** ♦ - Weapon (Sword), 1200z, One-handed, Melee, Martial. [DEX + INS], [HR + 6] physical.
 If you use <ClassSkill name="Battle Gardening" /> to make a free attack with this weapon,
 your High Roll (HR) still contributes to the damage.
 
