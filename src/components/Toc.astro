@@ -1,0 +1,46 @@
+---
+import CafeMenuContainer from './CafeMenuContainer.astro';
+import CafeMenuItem from './CafeMenuItem.astro';
+
+export interface TocItem {
+  depth: number;
+  slug: string;
+  text: string;
+}
+interface Props {
+  headings: TocItem[];
+}
+
+const { headings } = Astro.props;
+---
+
+<style>
+    ul.toc {
+        list-style-type: none;
+        margin: 0;
+        padding: 0;
+        padding-left: 0.5rem;
+    }
+
+    li.toc2, li.toc3 {
+        font-size: 90%;
+    }
+
+    li.toc4, li.toc5, li.toc6 {
+        font-size: 80%;
+    }
+</style>
+{(headings.length > 0) && (
+  <CafeMenuContainer padded={true}>
+    <CafeMenuItem name="Contents">
+    <ul class="toc">
+      {headings.map((heading) => (
+        <li class={`toc${heading.depth}`}>
+            <a href={`#${heading.slug}`}>{heading.text}</a>
+        </li>
+      ))}
+    </ul>
+
+    </CafeMenuItem>
+  </CafeMenuContainer>
+)}

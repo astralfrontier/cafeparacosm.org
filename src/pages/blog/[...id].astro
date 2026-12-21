@@ -6,6 +6,7 @@ import ContainerWithMenu from '@/components/ContainerWithMenu.astro';
 import Tag from '@/components/Tag.astro';
 import PaginationBars from '@/components/PaginationBars.astro';
 import { type Props as PaginationBarProps } from '@/components/PaginationBar.astro';
+import Toc from '@/components/Toc.astro';
 
 export async function getStaticPaths() {
   const blog = await getBlog();
@@ -19,7 +20,8 @@ const { id } = Astro.params;
 const blog = await getBlog();
 const entry = await getBlogById(id);
 const entryTags = entry.data.tags ? await getEntries(entry.data.tags) : [];
-const { Content } = await render(entry);
+
+const { Content, headings } = await render(entry);
 
 const blogIndex = blog.findIndex((post) => post.id === id);
 if (blogIndex === -1) {
@@ -40,7 +42,7 @@ paginationRows.push({
 
 entryTags.forEach(async (tag) => {
   const taggedPosts = await getBlogByTag(tag.id);
-  const blogIndexInTag = taggedPosts.findIndex(post => post.id == id);
+  const blogIndexInTag = taggedPosts.findIndex((post) => post.id == id);
   const newerTaggedPost = taggedPosts[blogIndexInTag - 1];
   const olderTaggedPost = taggedPosts[blogIndexInTag + 1];
   paginationRows.push({
@@ -49,9 +51,8 @@ entryTags.forEach(async (tag) => {
     prevhref: olderTaggedPost ? `/blog/${olderTaggedPost.id}` : undefined,
     nextname: newerTaggedPost?.data.name,
     nexthref: newerTaggedPost ? `/blog/${newerTaggedPost.id}` : undefined,
+  });
 });
-
-})
 ---
 
 <style>
@@ -63,22 +64,27 @@ entryTags.forEach(async (tag) => {
 </style>
 <Top title={entry.data.name} description={entry.data.summary}>
   <ContainerWithMenu blogId={id}>
-    <hgroup>
-      <h1>{entry.data.name}</h1>
-      <p class="blogsubtitle">
-        <span>
-          <small>
-            <em>Posted on {entry.data.date.toLocaleDateString()}</em>
-          </small>
-        </span>
-        <span>
-          {entryTags.map((tag) => (
-            <Tag tag={tag} />
-          ))}
-        </span>
-      </p>
-    </hgroup>
-    <Content />
+    <div>
+      <hgroup>
+        <h1>{entry.data.name}</h1>
+        <p class="blogsubtitle">
+          <span>
+            <small>
+              <em>Posted on {entry.data.date.toLocaleDateString()}</em>
+            </small>
+          </span>
+          <span>
+            {entryTags.map((tag) => (
+              <Tag tag={tag} />
+            ))}
+          </span>
+        </p>
+      </hgroup>
+      <Content />
+    </div>
+    <div slot="sidebarright">
+      <Toc headings={headings} />
+    </div>
   </ContainerWithMenu>
   <PaginationBars rows={paginationRows} />
 </Top>
