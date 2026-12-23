@@ -1,0 +1,64 @@
+---
+interface Affinities {
+    air?: string;
+    bolt?: string;
+    dark?: string;
+    earth?: string;
+    fire?: string;
+    ice?: string;
+    light?: string;
+    poison?: string;
+}
+
+interface Props {
+    name: string;
+    level: number;
+    species: string;
+    description: string;
+    traits: string[];
+    dex: number;
+    ins: number;
+    mig: number;
+    wlp: number;
+    hp: number;
+    mp: number;
+    init: number;
+    def: number;
+    mdef: number;
+    affinities: Affinities;
+    equipment?: string;
+}
+
+const { name, level, species, description, traits, dex, ins, mig, wlp, hp, mp, init, def, mdef, affinities, equipment } = Astro.props;
+
+const die = (dieSize: number) => `d${dieSize}`;
+
+const plusminus = (value: number) => `${value >= 0 ? '+' : '-'}${value}`;
+---
+
+<article>
+    <p><strong>{name}</strong></p>
+    <p>
+        LV {level} ♦ {species}<br />
+        {description}<br />
+        Typical Traits: {traits.length ? traits.join(', ') : "none"}
+    </p>
+    <p>
+        DEX {die(dex)} ♦ INS {die(ins)} ♦ MIG {die(mig)} ♦ WLP {die(wlp)}<br />
+        HP {hp} / {hp/2} ♦ MP {mp} ♦ Init. {init}<br />
+        DEF {plusminus(def)} ♦ M.DEF {plusminus(mdef)}<br />
+        Affinities:
+        air    ({affinities.air    || '-'})&nbsp;
+        bolt   ({affinities.bolt   || '-'})&nbsp;
+        dark   ({affinities.dark   || '-'})&nbsp;
+        earth  ({affinities.earth  || '-'})&nbsp;
+        fire   ({affinities.fire   || '-'})&nbsp;
+        ice    ({affinities.ice    || '-'})&nbsp;
+        light  ({affinities.light  || '-'})&nbsp;
+        poison ({affinities.poison || '-'})<br />
+        Equipment: {equipment || "None"}
+    </p>
+    <p>
+        <slot />
+    </p>
+</article>

@@ -8,6 +8,7 @@ tags:
 ---
 
 import { ClassSkill, Rule } from '@/components/crystools';
+import AdversaryStatBlock from '@/components/fabula-ultima/AdversaryStatBlock.astro';
 
 **Dewdrop Valley** is a mini-atlas for Fabula Ultima.
 It's not a complete survey of a genre, such as the High Fantasy or Natural Fantasy Atlases.
@@ -150,18 +151,17 @@ or narrow side valley, then trap them there.
 They might build pits or cages.
 Or they can simply try to attack the bandits in combat!
 
-<article>
-**Bandit Beasts**
-
-LV 10 ♦ Beast  
-A collection of outlaw animals with a grudge.  
-Typical Traits: wild animal, bandit, cursed.
-
-DEX d10 ♦ INS d8 ♦ MIG d8 ♦ WLP d6  
-HP 60 / 30 ♦ MP 40 ♦ Init. 9  
-DEF +2 ♦ M.DEF +1  
-Affinities: Resistant to Bolt and Ice  
-Equipment: none.
+<AdversaryStatBlock
+  name="Bandit Beasts"
+  level={10}
+  species="Beast"
+  description="A collection of outlaw animals with a grudge."
+  traits={["bandit", "cursed", "wild animal"]}
+  dex={10} ins={8} mig={8} wlp={6}
+  hp={60} mp={40} init={9}
+  def={2} mdef={1}
+  affinities={{bolt: "RS", ice: "RS"}}
+>
 
 BASIC ATTACKS
 
@@ -176,20 +176,19 @@ SPECIAL RULES
   the Bandit Beasts gain a +3 bonus to the next Check they perform during the current scene.
   This effect is not cumulative.
 
-</article>
+</AdversaryStatBlock>
 
-<article>
-**Boss Bull**
-
-LV 20 ♦ Beast  
-The leader of the bandits - an angry bull with intimidating horns.  
-Typical Traits: bandit, bully, cursed, horns.
-
-DEX d8 ♦ INS d6 ♦ MIG d10 ♦ WLP d8  
-HP 90 / 45 ♦ MP 60 ♦ Init. 7  
-DEF +3 ♦ M.DEF +3  
-Affinities: Resistant to Earth and Fire  
-Equipment: none.
+<AdversaryStatBlock
+  name="Boss Bull"
+  level={20}
+  species="Beast"
+  description="The leader of the bandits - an angry bull with intimidating horns."
+  traits={["bandit", "bully", "cursed", "horns"]}
+  dex={8} ins={6} mig={10} wlp={8}
+  hp={90} mp={60} init={7}
+  def={3} mdef={3}
+  affinities={{earth: "RS", fire: "RS"}}
+>
 
 BASIC ATTACKS
 
@@ -200,7 +199,7 @@ SPECIAL RULES
 
 - **Seeing Red** ⬥ If any character prominently displays the color red (e.g. via clothing), Boss Bull must include them in any attacks he makes.
 
-</article>
+</AdversaryStatBlock>
 
 The bandits have amassed a cache of stolen treasures.
 The party could discover it themselves, or be led to it.
