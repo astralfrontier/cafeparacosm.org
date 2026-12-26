@@ -9,6 +9,8 @@ tags:
 
 import { ClassSkill, Rule } from '@/components/crystools';
 import AdversaryStatBlock from '@/components/fabula-ultima/AdversaryStatBlock.astro';
+import BanditBeasts from './bandit-beasts.astro';
+import BossBull from './boss-bull.astro';
 
 **Dewdrop Valley** is a mini-atlas for Fabula Ultima.
 It's not a complete survey of a genre, such as the High Fantasy or Natural Fantasy Atlases.
@@ -154,58 +156,12 @@ or narrow side valley, then trap them there.
 They might build pits or cages.
 Or they can simply try to attack the bandits in combat!
 
-<AdversaryStatBlock
-  name="Bandit Beasts"
-  level={10}
-  species="Beast"
-  description="A collection of outlaw animals with a grudge."
-  traits={["bandit", "cursed", "wild animal"]}
-  dex={10} ins={8} mig={8} wlp={6}
-  hp={60} mp={40} init={9}
-  def={2} mdef={1}
-  affinities={{bolt: "RS", ice: "RS"}}
->
+<BanditBeasts />
 
-BASIC ATTACKS
-
-- **Dozens of Tiny Claws** ♦ [DEX + MIG] +1 ♦ [HR + 5] physical damage - Melee, multi (2)
-- **Maniacal Squirrel Divebomb** ♦ [DEX + DEX] +1 ♦ [HR + 5] physical damage - Ranged
-
-SPECIAL RULES
-
-- **Harassment** ♦ If an attacker misses a melee attack against the Bandit Beasts,
-  they may immediately make a free attack against that character in return.
-- **Pack Attack** ♦ When an ally the Bandit Beasts can see misses all targets with an attack,
-  the Bandit Beasts gain a +3 bonus to the next Check they perform during the current scene.
-  This effect is not cumulative.
-
-</AdversaryStatBlock>
-
-<AdversaryStatBlock
-  name="Boss Bull"
-  level={20}
-  species="Beast"
-  description="The leader of the bandits - an angry bull with intimidating horns."
-  traits={["bandit", "bully", "cursed", "horns"]}
-  dex={8} ins={6} mig={10} wlp={8}
-  hp={90} mp={60} init={7}
-  def={3} mdef={3}
-  affinities={{earth: "RS", fire: "RS"}}
->
-
-BASIC ATTACKS
-
-- **Careless Charge** ♦ [MIG + MIG] +2 ♦ [HR + 10] physical damage - Melee, multi (2). Targets struck by the charge are dazed.
-- **Goring Horns** ♦ [DEX + MIG] +2 ♦ [HR + 15] physical damage - Melee.
-
-SPECIAL RULES
-
-- **Seeing Red** ⬥ If any character prominently displays the color red (e.g. via clothing), Boss Bull must include them in any attacks he makes.
-
-</AdversaryStatBlock>
+<BossBull />
 
 The bandits have amassed a cache of stolen treasures.
-The party could discover it themselves, or be led to it.
+The party could discover it themselves, or be led to it by defeated bandits.
 
 ### Playing Kelsie
 
